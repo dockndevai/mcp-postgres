@@ -20,7 +20,7 @@ export function buildServer(config: AppConfig): {
 } {
   const policy = new SecurityPolicy(config.security);
   const client = new PostgresClient(config.connection);
-  const server = new McpServer({ name: "mcp-postgres", version: "0.1.0" });
+  const server = new McpServer({ name: "mcp-postgres", version: "0.1.1" });
   const guard = new GuardClient(loadGuardConfig());
   const confirmer = makeConfirmer(server, {
     name: "mcp-postgres",

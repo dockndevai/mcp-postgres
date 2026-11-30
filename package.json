@@ -1,7 +1,7 @@
 {
   "name": "@dockndevai/mcp-postgres",
   "mcpName": "io.github.dockndevai/mcp-postgres",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Model Context Protocol server for PostgreSQL — explore schemas, run read-only queries, explain plans, and make governed changes, with security modes and access-control flags.",
   "type": "module",
   "license": "MIT",
@@ -49,10 +49,10 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.5.0",
+    "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "tsx": "^4.23.13",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   }
 }

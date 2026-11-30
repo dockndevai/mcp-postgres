@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-11-30
+
+### Maintenance
+- Security: fixed 2 moderate advisories in the transitive `@modelcontextprotocol/sdk` -> `hono`/`@hono/node-server` chain via `npm audit fix` (`hono` 4.13.13 -> 4.13.23, `@hono/node-server` 2.1.4 -> 2.1.11): GHSA-qv5m-9pm6-hqp3, GHSA-jpvv-r467-5p4w, GHSA-4m76-xfj5-7975, GHSA-h7mg-cq63-vhpq, GHSA-3gg2-335m-rxc6, GHSA-46wx-v44x-9hh2, GHSA-4h7h-rv7c-7m2v. `npm audit` is now clean (0 vulnerabilities).
+- Dependencies: bumped `@types/node` 26.6.6 -> 26.6.11 and `vitest` 5.1.1 -> 5.1.2 (in-range patch/minor).
+- This absorbs Dependabot PR #1 (`hono` 4.13.13 -> 4.13.21) and PR #2 (`@hono/node-server` 2.1.4 -> 2.1.11), which auto-close.
+
 ## [0.1.0] - 2026-11-23
 
 ### Added
