@@ -15,7 +15,7 @@ Safe by default: it starts read-only, runs every read inside a `READ ONLY` trans
 - **Explore** — schemas, tables/views with sizes and row estimates, full table descriptions (columns, constraints, indexes with scan counts).
 - **Query** — structured `select_rows` (no SQL needed, schema-scoped) and free-form `run_query` for one `SELECT`/`WITH`/`VALUES`/`TABLE`/`SHOW` statement with `$1` parameters.
 - **Tune** — `explain_query` (JSON plans; `EXPLAIN ANALYZE` for reads in a rolled-back transaction), top statements from `pg_stat_statements`, `create_index` (CONCURRENTLY), `analyze_table`.
-- **Diagnose** — active sessions and waits, connection/cache/deadlock stats, roles and extensions; cancel a runaway query.
+- **Diagnose** — active sessions and waits, lock contention (who's blocked, who's blocking), connection/cache/deadlock stats, roles and extensions; cancel a runaway query.
 - **Change** — parameterized `insert_rows` / `update_rows`, and in admin mode `delete_rows`, `drop_table`, `terminate_backend`, and (opt-in) `execute_sql`.
 - **Access modes** — `read-only` → `read-write` → `admin`, layered so a mode never exposes tools above its level.
 
@@ -43,7 +43,7 @@ Safe by default: it starts read-only, runs every read inside a `READ ONLY` trans
 
 ## Tools
 
-**Read** (`read-only`+): `get_server_info`, `list_schemas`, `list_tables`, `describe_table`, `select_rows`, `run_query`, `explain_query`, `list_active_queries`, `get_database_stats`, `get_top_queries`, `list_roles`, `list_extensions`
+**Read** (`read-only`+): `get_server_info`, `list_schemas`, `list_tables`, `describe_table`, `select_rows`, `run_query`, `explain_query`, `list_active_queries`, `list_locks`, `get_database_stats`, `get_top_queries`, `list_roles`, `list_extensions`
 
 **Write** (`read-write`+): `insert_rows`, `update_rows`, `create_index`, `analyze_table`, `cancel_query`
 
@@ -128,7 +128,7 @@ env = { POSTGRES_URL = "postgresql://mcp_readonly:PASSWORD@localhost:5432/app", 
 
 - *"Which tables in `public` are the largest, and which of their indexes are never scanned?"*
 - *"Why is this query slow? Explain it and suggest an index."*
-- *"What is running right now, and is anything waiting on a lock?"*
+- *"What is running right now, and is anything waiting on a lock?"* (`list_active_queries`, `list_locks`)
 - *"Mark order 1042 as refunded."* (needs `read-write`)
 
 ## Run from source (development)

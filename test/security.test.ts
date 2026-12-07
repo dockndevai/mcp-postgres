@@ -101,6 +101,18 @@ describe("destructive gating", () => {
   });
 });
 
+describe("resource-less read tools (e.g. list_locks, get_database_stats)", () => {
+  it("are allowed in read-only mode with no schema in context", () => {
+    const p = makePolicy();
+    expect(p.guard({ tool: "list_locks", capability: "read" })).toEqual({ dryRun: false });
+  });
+
+  it("are still denied above the configured mode", () => {
+    // Defence in depth: even a schema-less tool is held to the capability/mode check.
+    expect(() => makePolicy().guard({ tool: "list_locks", capability: "write" })).toThrow(PolicyError);
+  });
+});
+
 describe("dry-run", () => {
   it("applies to writes, never reads", () => {
     const p = makePolicy({ mode: "read-write", dryRun: true });

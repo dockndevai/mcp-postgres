@@ -160,6 +160,29 @@ export const readTools: ToolDef[] = [
     },
   },
   {
+    name: "list_locks",
+    capability: "read",
+    config: {
+      title: "List locks",
+      description:
+        "Lock-wait state from pg_locks/pg_stat_activity: who's blocked, who's blocking (pg_blocking_pids), " +
+        "lock type/mode/relation, and the query text (inline secrets masked). By default only shows contention " +
+        "(ungranted locks and the sessions blocking them) — set includeGranted for the full lock table.",
+      inputSchema: {
+        includeGranted: z
+          .boolean()
+          .optional()
+          .describe("Also include granted locks that aren't blocked or blocking anything (default false)"),
+      },
+    },
+    handler: async (args, { client, policy }) => {
+      policy.guard({ tool: "list_locks", capability: "read" });
+      const out = await client.listLocks(Boolean(args.includeGranted));
+      out.rows = out.rows.map((r) => ({ ...r, query: typeof r.query === "string" ? redactText(r.query) : r.query }));
+      return jsonResult(out);
+    },
+  },
+  {
     name: "get_database_stats",
     capability: "read",
     config: {
