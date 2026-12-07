@@ -348,6 +348,31 @@ export class PostgresClient {
     });
   }
 
+  /**
+   * Lock-wait state: every session's locks, plus `pg_blocking_pids()` for who it is waiting on. By
+   * default only rows that are part of some contention (not granted, or blocking a waiter) are
+   * returned — pass `includeGranted` to also see locks that are granted and uninvolved.
+   */
+  async listLocks(includeGranted: boolean): Promise<QueryOutput> {
+    return this.readTx(async (c) =>
+      this.shape(
+        await this.q(
+          c,
+          `SELECT l.pid, a.usename AS role, a.datname AS database, a.state,
+                  l.locktype, l.mode, l.granted, l.relation::regclass::text AS relation,
+                  a.wait_event_type, a.wait_event, now() - a.query_start AS query_age,
+                  left(a.query, 2000) AS query, pg_blocking_pids(l.pid) AS blocked_by_pids
+             FROM pg_locks l
+             JOIN pg_stat_activity a ON a.pid = l.pid
+            WHERE l.pid <> pg_backend_pid()
+              AND ($1 OR NOT l.granted OR cardinality(pg_blocking_pids(l.pid)) > 0)
+            ORDER BY l.granted ASC, l.pid`,
+          [includeGranted],
+        ),
+      ),
+    );
+  }
+
   async topQueries(limit: number, orderBy: "total_time" | "mean_time" | "calls"): Promise<QueryOutput> {
     return this.readTx(async (c) => {
       const ext = await this.q(c, "SELECT 1 FROM pg_extension WHERE extname = 'pg_stat_statements'");
