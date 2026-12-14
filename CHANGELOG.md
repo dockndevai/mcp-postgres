@@ -13,6 +13,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Security: fixed 1 critical advisory in the transitive `cross-spawn` dependency via `npm audit fix` (`cross-spawn` 7.0.6 -> 7.1.2): GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f. `npm audit` is now clean (0 vulnerabilities).
 - `npm outdated` reported nothing else in range to bump; no open Dependabot PRs; GitHub Actions pins unchanged (already current).
 
+### Maintenance — 2026-12-14
+- Weekly dependency/security maintenance: bumped `@types/node` 26.6.11 -> 26.6.12 and `tsx` 4.23.13 -> 4.23.16 (in-range patch).
+- `npm audit` (prod/moderate+ and full/high+) reported 0 vulnerabilities before and after; no fixes needed.
+- No open Dependabot PRs; GitHub Actions pins unchanged (already current).
+- No major-version bumps available in range; nothing left for a human on this pass.
+
 ## [0.1.0] - 2026-11-23
 
 ### Added
