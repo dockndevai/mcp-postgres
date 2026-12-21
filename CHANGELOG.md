@@ -19,6 +19,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - No open Dependabot PRs; GitHub Actions pins unchanged (already current).
 - No major-version bumps available in range; nothing left for a human on this pass.
 
+### Maintenance — 2026-12-21
+- Weekly dependency/security maintenance: bumped `@modelcontextprotocol/sdk` 1.32.2 -> 1.32.3 and `typescript` 7.0.2 -> 7.1.2 (in-range patch/minor via `npm update`).
+- `npm audit` (prod/moderate+ and full/high+) reported 0 vulnerabilities before and after; no fixes needed.
+- No open Dependabot PRs (open PR #3, `feat: add list_locks read tool`, is a human feature branch, not a dependency bump); GitHub Actions pins unchanged (already current).
+- No major-version bumps available in range; nothing left for a human on this pass.
+
 ## [0.1.0] - 2026-11-23
 
 ### Added
